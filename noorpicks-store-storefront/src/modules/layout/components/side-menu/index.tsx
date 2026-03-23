@@ -151,7 +151,7 @@ const SideMenu = ({ regions, locales, currentLocale, categories }: SideMenuProps
                         />
                       </div>
                       <Text className="flex justify-between txt-compact-small">
-                        © {new Date().getFullYear()} Medusa Store. All rights
+                        © {new Date().getFullYear()} Noorpicks. All rights
                         reserved.
                       </Text>
                     </div>

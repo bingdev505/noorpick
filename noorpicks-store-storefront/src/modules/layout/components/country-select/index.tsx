@@ -32,8 +32,8 @@ const CountrySelect = ({ toggleState, regions }: CountrySelectProps) => {
     | undefined
   >(undefined)
 
-  const { countryCode } = useParams()
-  const currentPath = usePathname().split(`/${countryCode}`)[1]
+  const countryCode = "ae"
+  const currentPath = usePathname()
 
   const { state, close } = toggleState
 

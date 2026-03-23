@@ -25,7 +25,7 @@ sdk.client.fetch = async <T>(
   try {
     localeHeader = await getLocaleHeader()
     headers["x-medusa-locale"] ??= localeHeader["x-medusa-locale"]
-  } catch {}
+  } catch { }
 
   const newHeaders = {
     ...localeHeader,
@@ -35,5 +35,10 @@ sdk.client.fetch = async <T>(
     ...init,
     headers: newHeaders,
   }
-  return originalFetch(input, init)
+  try {
+    return await originalFetch(input, init)
+  } catch (error) {
+    console.error("SDK Fetch failed:", error)
+    throw error
+  }
 }

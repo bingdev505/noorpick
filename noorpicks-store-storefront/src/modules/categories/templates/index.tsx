@@ -25,7 +25,7 @@ export default function CategoryTemplate({
 
   if (!category || !countryCode) notFound()
 
-  const parents = [] as HttpTypes.StoreProductCategory[]
+  const parents: HttpTypes.StoreProductCategory[] = []
 
   const getParents = (category: HttpTypes.StoreProductCategory) => {
     if (category.parent_category) {
@@ -37,60 +37,58 @@ export default function CategoryTemplate({
   getParents(category)
 
   return (
-    <div
-      className="flex flex-col small:flex-row small:items-start py-6 content-container"
-      data-testid="category-container"
-    >
-      <RefinementList sortBy={sort} data-testid="sort-by-container" />
-      <div className="w-full">
-        <div className="flex flex-row mb-8 text-2xl-semi gap-4">
-          {parents &&
-            parents.map((parent) => (
-              <span key={parent.id} className="text-ui-fg-subtle">
-                <LocalizedClientLink
-                  className="mr-4 hover:text-black"
-                  href={`/categories/${parent.handle}`}
-                  data-testid="sort-by-link"
-                >
-                  {parent.name}
-                </LocalizedClientLink>
-                /
-              </span>
-            ))}
-          <h1 data-testid="category-page-title">{category.name}</h1>
+    <div className="flex flex-col py-6" data-testid="category-container">
+      <div className="bg-ui-bg-subtle py-12 mb-8 border-b border-ui-border-base">
+        <div className="content-container">
+          <LocalizedClientLink
+            href="/store"
+            className="text-ui-fg-subtle text-xs uppercase tracking-widest hover:text-ui-fg-base mb-4 block"
+          >
+            ← Back to Store
+          </LocalizedClientLink>
+          <div className="flex flex-col gap-y-2">
+            <h1 className="text-4xl font-serif text-ui-fg-base">
+              {category.name}
+            </h1>
+            {category.description && (
+              <p className="text-ui-fg-subtle font-light max-w-lg">
+                {category.description}
+              </p>
+            )}
+          </div>
         </div>
-        {category.description && (
-          <div className="mb-8 text-base-regular">
-            <p>{category.description}</p>
-          </div>
-        )}
-        {category.category_children && (
-          <div className="mb-8 text-base-large">
-            <ul className="grid grid-cols-1 gap-2">
-              {category.category_children?.map((c) => (
-                <li key={c.id}>
-                  <InteractiveLink href={`/categories/${c.handle}`}>
-                    {c.name}
-                  </InteractiveLink>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        <Suspense
-          fallback={
-            <SkeletonProductGrid
-              numberOfProducts={category.products?.length ?? 8}
+      </div>
+      <div className="flex flex-col small:flex-row small:items-start content-container gap-x-8">
+        <RefinementList sortBy={sort} />
+        <div className="w-full">
+          {category.category_children && category.category_children.length > 0 && (
+            <div className="mb-8 text-base-large">
+              <ul className="grid grid-cols-1 gap-2">
+                {category.category_children?.map((c) => (
+                  <li key={c.id}>
+                    <InteractiveLink href={`/categories/${c.handle}`}>
+                      {c.name}
+                    </InteractiveLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <Suspense
+            fallback={
+              <SkeletonProductGrid
+                numberOfProducts={8}
+              />
+            }
+          >
+            <PaginatedProducts
+              sortBy={sort}
+              page={pageNumber}
+              categoryId={category.id}
+              countryCode={countryCode}
             />
-          }
-        >
-          <PaginatedProducts
-            sortBy={sort}
-            page={pageNumber}
-            categoryId={category.id}
-            countryCode={countryCode}
-          />
-        </Suspense>
+          </Suspense>
+        </div>
       </div>
     </div>
   )

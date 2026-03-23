@@ -62,7 +62,7 @@ export default async function PaginatedProducts({
     queryParams,
     sortBy,
     countryCode,
-  })
+  }).catch(() => ({ response: { products: [], count: 0 } }))
 
   const totalPages = Math.ceil(count / PRODUCT_LIMIT)
 

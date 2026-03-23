@@ -11,10 +11,10 @@ import SideMenu from "@modules/layout/components/side-menu"
 
 export default async function Nav() {
   const [regions, locales, currentLocale, categories] = await Promise.all([
-    listRegions().then((regions: StoreRegion[]) => regions),
-    listLocales(),
-    getLocale(),
-    listCategories(),
+    listRegions().catch(() => [] as StoreRegion[]),
+    listLocales().catch(() => []),
+    getLocale().catch(() => null),
+    listCategories().catch(() => []),
   ])
 
   return (

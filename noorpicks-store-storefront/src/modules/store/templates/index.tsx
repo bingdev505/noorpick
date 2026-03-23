@@ -19,22 +19,31 @@ const StoreTemplate = ({
   const sort = sortBy || "created_at"
 
   return (
-    <div
-      className="flex flex-col small:flex-row small:items-start py-6 content-container"
-      data-testid="category-container"
-    >
-      <RefinementList sortBy={sort} />
-      <div className="w-full">
-        <div className="mb-8 text-2xl-semi">
-          <h1 data-testid="store-page-title">All products</h1>
+    <div className="flex flex-col py-6">
+      <div className="bg-ui-bg-subtle py-12 mb-8 border-b border-ui-border-base">
+        <div className="content-container">
+          <h1 className="text-4xl font-serif text-ui-fg-base" data-testid="store-page-title">
+            The Collection
+          </h1>
+          <p className="mt-2 text-ui-fg-subtle font-light max-w-lg">
+            A curated selection of the finest Islamic clothing and premium perfumes.
+          </p>
         </div>
-        <Suspense fallback={<SkeletonProductGrid />}>
-          <PaginatedProducts
-            sortBy={sort}
-            page={pageNumber}
-            countryCode={countryCode}
-          />
-        </Suspense>
+      </div>
+      <div
+        className="flex flex-col small:flex-row small:items-start content-container"
+        data-testid="category-container"
+      >
+        <RefinementList sortBy={sort} />
+        <div className="w-full">
+          <Suspense fallback={<SkeletonProductGrid />}>
+            <PaginatedProducts
+              sortBy={sort}
+              page={pageNumber}
+              countryCode={countryCode}
+            />
+          </Suspense>
+        </div>
       </div>
     </div>
   )
