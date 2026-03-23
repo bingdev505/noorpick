@@ -1,0 +1,14 @@
+{
+    "name": "noorpicks-root",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "install:all": "npm install --prefix noorpicks-store && npm install --prefix noorpicks-store-storefront",
+        "dev:backend": "npm run dev --prefix noorpicks-store",
+        "dev:frontend": "npm run dev --prefix noorpicks-store-storefront",
+        "dev": "npx concurrently \"npm run dev:backend\" \"npm run dev:frontend\""
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2"
+    }
+}
